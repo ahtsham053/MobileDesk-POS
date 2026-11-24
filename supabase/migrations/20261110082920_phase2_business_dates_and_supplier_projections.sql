@@ -1,0 +1,13 @@
+alter table public.payment_reversals add column business_date date not null default (now() at time zone 'Asia/Karachi')::date;
+alter table public.refund_reversals add column business_date date not null default (now() at time zone 'Asia/Karachi')::date;
+alter table public.settlement_reversals add column business_date date not null default (now() at time zone 'Asia/Karachi')::date;
+alter table public.allocation_reversals add column business_date date not null default (now() at time zone 'Asia/Karachi')::date;
+alter table public.payment_allocations add column business_date date not null default (now() at time zone 'Asia/Karachi')::date;
+alter table public.financial_sources add column business_date date not null default (now() at time zone 'Asia/Karachi')::date;
+alter table public.cash_movements add column business_date date not null default (now() at time zone 'Asia/Karachi')::date;
+alter table public.cash_session_closures add column business_date date not null default (now() at time zone 'Asia/Karachi')::date;
+create view public.supplier_payments with (security_invoker=true) as select p.*,s.account_id,s.amount::text as amount from public.payments p join public.financial_sources s on s.id=p.id join public.party_accounts a on a.id=s.account_id where a.side='payable';
+create view public.supplier_payment_allocations with (security_invoker=true) as select pa.* from public.payment_allocations pa join public.financial_documents d on d.id=pa.document_id join public.party_accounts a on a.id=d.account_id where a.side='payable';
+create view public.supplier_allocation_reversals with (security_invoker=true) as select r.* from public.allocation_reversals r join public.payment_allocations pa on pa.id=r.allocation_id join public.financial_documents d on d.id=pa.document_id join public.party_accounts a on a.id=d.account_id where a.side='payable';
+revoke all on public.supplier_payments,public.supplier_payment_allocations,public.supplier_allocation_reversals from public,anon,authenticated;
+grant select on public.supplier_payments,public.supplier_payment_allocations,public.supplier_allocation_reversals to authenticated;

@@ -1,0 +1,3 @@
+/* Keep search icon wrappers and their inputs on one shared focus border. */
+.app .search-input:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb, var(--teal) 18%, transparent)}
+.app .search-input input:focus-visible{outline:none;outline-offset:0}

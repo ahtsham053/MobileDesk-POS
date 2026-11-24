@@ -1,0 +1,22 @@
+ok 1 - Staff exists
+ok 2 - Private audit exists
+ok 3 - RLS enabled on every public table
+ok 4 - RLS helper executable
+ok 5 - Counter helper private
+ok 6 - Anon cannot use session RPC
+ok 7 - Browser cannot call admin internals
+ok 8 - No direct staff updates
+ok 9 - No direct settings updates
+ok 10 - First number
+ok 11 - Next number
+ok 12 - Cashier permitted
+ok 13 - Cashier denied admin
+ok 14 - Cashier only reads self
+ok 15 - Cashier cannot change settings
+ok 16 - Old claims denied after disablement
+ok 17 - Disabled staff cannot read settings
+ok 18 - Disabled staff RPC denied
+ok 19 - Disabled staff report denied
+ok 20 - Last Owner protected
+ok 21 - Last Owner demotion denied
+ok 22 - Audit immutable

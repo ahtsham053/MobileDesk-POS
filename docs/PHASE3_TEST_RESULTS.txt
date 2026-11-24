@@ -1,0 +1,80 @@
+ok 1 - PO creates no payable
+ok 2 - PO creates no stock
+ok 3 - Receipt creates exactly 3 phones
+ok 4 - Receipt creates 20 cables
+ok 5 - Receipt balance is total less funded payment
+ok 6 - Supplier ledger agrees
+ok 7 - Full receipt closes PO
+ok 8 - Receipt retry returns same document
+ok 9 - Duplicate IMEI rejected
+ok 10 - Duplicate error rolls back payable and receipt
+ok 11 - IMEI Luhn validates checksum
+ok 12 - Archive blocked while stock exists
+ok 13 - Stock cannot become negative
+ok 14 - Return clears original outstanding first
+ok 15 - Only paid excess released as funded supplier credit
+ok 16 - Return clears original balance
+ok 17 - Exact returned phones leave stock
+ok 18 - Supplier refund consumes credit once
+ok 19 - Cannot refund same rupee twice
+ok 20 - Used credit blocks return reversal
+ok 21 - Linked reversal restores original outstanding
+ok 22 - Return reversal restores same acquisitions
+ok 23 - Restoration creates no new acquisition
+ok 24 - Weighted average cost uses old and incoming stock
+ok 25 - Bucket transfer preserves total stock
+ok 26 - Transfer preserves weighted cost
+ok 27 - Count posts measured variance
+ok 28 - Count locks after posting
+ok 29 - Posted count lines immutable
+ok 30 - Concurrent stock change invalidates count
+ok 31 - Repurchase creates a second immutable acquisition
+ok 32 - Prior sale cost snapshot remains unchanged
+ok 33 - Current acquisition has new cost
+ok 34 - Used repurchase starts quarantined
+ok 35 - Inspection releases phone for sale
+ok 36 - Used purchase result masks CNIC
+ok 37 - Idempotency response does not retain CNIC
+ok 38 - Full CNIC stored only in private identity
+ok 39 - Used-phone printable receipt reads agreed total
+ok 40 - Owner inventory projection loads
+ok 41 - Purchase projection loads
+ok 42 - Anonymous posting denied
+ok 43 - Internal stock helper not browser callable
+ok 44 - Cost tables private
+ok 45 - Seller identities private
+ok 46 - All public tables have RLS
+ok 47 - Editing draft replaces lines without duplicates
+ok 48 - Approved order cannot be edited
+ok 49 - Partial receipt leaves order open
+ok 50 - PO cannot be over-received
+ok 51 - Final partial return receives exact stored remainder
+ok 52 - Repeated returns equal original rounded line total
+ok 53 - Original receipt cannot be returned twice
+ok 54 - Same IMEI in both slots rejected at server boundary
+ok 55 - Authorized count exception does not write off the phone
+ok 56 - Exception authorization is permanently recorded
+ok 57 - Posted count cannot gain an exception
+ok 58 - Reversed return does not permanently lock payment correction
+ok 59 - Missing IMEI receives a unique internal identifier with Owner reason
+ok 60 - Cashier inventory response hides average costs
+ok 61 - Cashier cannot generally look up wholesale
+ok 62 - Cashier phone response hides acquisition cost
+ok 63 - Cashier cannot query purchase document costs
+ok 64 - Cashier cannot query private seller identity
+ok 65 - Cashier cannot receive general supplier purchases
+ok 66 - Cashier cannot adjust stock
+ok 67 - Direct seller identity access denied
+ok 68 - Direct stock mutation denied
+ok 69 - RLS hides purchase history from Cashier
+ok 70 - Browser cannot bypass cleanup gateway
+ok 71 - Cashier cannot bypass missing IMEI approval using a serial number
+ok 72 - Cashier used-phone purchase posts payment and remaining payable
+ok 73 - Cashier printable receipt never exposes full CNIC
+ok 74 - Cashier cannot retrieve another user used-buy receipt
+ok 75 - Used-buy retry remains idempotent with write-only identity
+ok 76 - Retained disabled Cashier claims cannot read inventory
+ok 77 - Retained disabled claims cannot buy used phone
+ok 78 - Disabled staff RLS returns no catalog rows
+ok 79 - Audit target IDs do not include CNIC
+1..79

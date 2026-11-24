@@ -1,0 +1,96 @@
+ok 1 - A dual-role party has separate accounts
+ok 2 - Opening receivable uses debit convention
+ok 3 - Opening payable uses credit convention
+ok 4 - Opening must precede go-live
+ok 5 - Cash payment requires open drawer
+ok 6 - Failed posting rolled back its payment
+ok 7 - Only one open drawer allowed
+ok 8 - Collection reduces receivable
+ok 9 - Oldest-due allocation reduces open document
+ok 10 - Cash collection linked once
+ok 11 - Idempotent retry returns original payment
+ok 12 - Retry creates no duplicate cash movement
+ok 13 - Changed retry payload rejected
+ok 14 - Auto allocation clears oldest invoice first
+ok 15 - Overpayment is available advance
+ok 16 - Advance is negative receivable balance
+ok 17 - Bank collection does not affect cash drawer
+ok 18 - Advance allocation counted exactly once
+ok 19 - Advance applied without doubling value received
+ok 20 - Allocated source cannot be spent twice
+ok 21 - Over-allocation rejected
+ok 22 - Cannot allocate another party payment
+ok 23 - Partial allocation reversal reopens document
+ok 24 - Reversal restores same source availability
+ok 25 - Allocation reversal does not change party ledger
+ok 26 - Reversal cannot exceed remaining effective allocation
+ok 27 - Refund consumes released source once
+ok 28 - Refund debits customer account
+ok 29 - Refund retry does not double spend
+ok 30 - Refund cannot exceed available funds
+ok 31 - Cannot erase a payment already refunded
+ok 32 - Cash advance less refund remains available
+ok 33 - Cash advance and cash refund counted once
+ok 34 - Reversed payment cannot fund allocations
+ok 35 - Payment reversal restores original receivable
+ok 36 - Payment reversal also reverses its allocations
+ok 37 - Same payment cannot reverse twice
+ok 38 - Settlement credits receivable
+ok 39 - Settlement debits payable
+ok 40 - Settlement never affects cash drawer
+ok 41 - Settlement reversal restores receivable
+ok 42 - Settlement reversal restores payable
+ok 43 - Settlement capped by both party balances
+ok 44 - Trade-in settlement counted once on sale
+ok 45 - Trade-in leaves correct sale due
+ok 46 - Trade-in settles purchase payable
+ok 47 - Duplicate sale-purchase settlement rejected
+ok 48 - Generic offset reversal cannot bypass trade-in recovery
+ok 49 - Drawer close reconciles exact cash
+ok 50 - Late cash posting cannot modify a closed session
+ok 51 - Closed session cannot be edited
+ok 52 - Supplier cash payment is drawer outflow
+ok 53 - Supplier payment reduces payable
+ok 54 - Supplier overpayment remains supplier credit
+ok 55 - Supplier refund increases payable toward zero
+ok 56 - Supplier credit refunded once in full
+ok 57 - Supplier refund received is cash inflow
+ok 58 - Posted payments are immutable
+ok 59 - Posted allocations cannot be deleted
+ok 60 - Reject sub-paisa amounts
+ok 61 - Reject zero financial amounts
+ok 62 - Refund reversal restores funded credit once
+ok 63 - Refund reversal credits customer account
+ok 64 - Refund cannot reverse twice
+ok 65 - Cash refund correction goes into current session
+ok 66 - Cash refund reversal restores original source
+ok 67 - Cash payout cannot exceed available drawer cash
+ok 68 - Failed cash payout rolls back its refund
+ok 69 - Payment reversal after refund correction removes source availability
+ok 70 - Payment correction preserves all account debits and credits
+ok 71 - Historical method drawer behavior cannot change
+ok 72 - Anonymous sale cannot be left on credit
+ok 73 - Failed anonymous payment leaves no partial posting
+ok 74 - Walk-in split payments settle exactly
+ok 75 - Anonymous sale creates no party ledger entry
+ok 76 - Walk-in payment creates no unsupported advance
+ok 77 - Exact 1500 to 400 installment account balance
+ok 78 - Installments leave exact invoice balance 400
+ok 79 - Installment allocations total 1100 exactly once
+ok 80 - Every installment preserves exact running balance
+ok 81 - Original sale plus four payments remain in ledger
+ok 82 - Anonymous role cannot execute payment posting
+ok 83 - Anonymous role cannot execute account lookups
+ok 84 - Anonymous role cannot execute refunds
+ok 85 - Anonymous role cannot execute drawer opening
+ok 86 - Authenticated posting grant remains available
+ok 87 - Cashier cannot read supplier balances directly
+ok 88 - Cashier cannot read supplier documents directly
+ok 89 - Cashier denied Owner settlement RPC
+ok 90 - No direct browser writes to financial tables
+ok 91 - Internal allocation engine not executable by browser
+ok 92 - Cashier cannot raise a credit limit
+ok 93 - Lookup does not leak balance after read permission removal
+ok 94 - Account lookup obeys current read permissions
+ok 95 - Technician cannot read any party balance
+1..95

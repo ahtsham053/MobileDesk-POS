@@ -1,0 +1,400 @@
+:root {
+  --teal-dark: #003C4F;
+  --teal: #07666F;
+  --orange: #EB8F4C;
+  --orange-dark: #D97A2E;
+  --cream-bg: #FEF3E4;
+  --card: #FEF7EC;
+  --white: #FFFFFF;
+  --text: #0B2E3A;
+  --muted: #64748B;
+  --border: #EADFC8;
+  --success: #16A34A;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --success-bg: #DCFCE7;
+  --warning-bg: #FEF3C7;
+  --danger-bg: #FEE2E2;
+  --shadow: color-mix(in srgb, var(--teal-dark) 10%, transparent);
+  --overlay: color-mix(in srgb, var(--teal-dark) 60%, transparent);
+  --board-navy: var(--teal-dark);
+  --board-teal: var(--teal);
+  --board-border: var(--border);
+  --board-pale: var(--card);
+  color: var(--text);
+  background: var(--cream-bg);
+  color-scheme: light;
+}
+
+body,
+#root,
+.app,
+.app .main-wrap,
+.app .content,
+.login,
+.login-main,
+.commerce-board,
+.catalog-board,
+.catalog-data-board,
+.workshop-ui,
+.reports-board-ui,
+.admin-board {
+  color: var(--text);
+  background: var(--cream-bg) !important;
+}
+
+.app .sidebar,
+.app .topbar,
+.login-aside {
+  color: var(--white) !important;
+  background: var(--teal-dark) !important;
+  border-color: var(--teal-dark) !important;
+}
+
+.app .sidebar nav a,
+.app .sidebar-administration > summary,
+.app .topbar > span,
+.app .topbar .mobile-menu,
+.login-aside .login-store-title p,
+.login-aside .login-store-title h1 {
+  color: var(--white) !important;
+}
+
+.app .sidebar nav a.active,
+.app .sidebar-administration.active > summary {
+  color: var(--teal-dark) !important;
+  background: var(--cream-bg) !important;
+  box-shadow: none !important;
+}
+
+.app .sidebar nav a.active svg,
+.app .sidebar-administration.active > summary svg {
+  color: var(--teal-dark) !important;
+}
+
+.app .sidebar-administration > div {
+  border-left-color: color-mix(in srgb, var(--white) 12%, transparent) !important;
+}
+
+.app .sidebar nav a:hover:not(.active),
+.app .sidebar-administration:not(.active) > summary:hover {
+  background: var(--teal) !important;
+  color: var(--white) !important;
+}
+
+.card,
+.compact-card,
+[class$="-card"],
+[class$="-panel"],
+.commerce-board .card,
+.catalog-board .catalog-panel,
+.catalog-data-board .card,
+.workshop-ui .repair-board,
+.workshop-ui .repair-intake-card,
+.workshop-ui .repair-detail-section,
+.reports-board-ui .report-columns > .card,
+.reports-board-ui .cash-close-grid > .card,
+.reports-board-ui .inventory-report-dashboard > .card,
+.reports-board-ui .report-debt-grid > .card,
+.login-card {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px var(--shadow) !important;
+}
+
+dialog,
+[class$="-modal"] {
+  color: var(--text) !important;
+  background: var(--white) !important;
+  border-color: var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px var(--shadow) !important;
+}
+
+.sales-modal-backdrop,
+.print-center-backdrop,
+dialog::backdrop,
+.finance-modal::backdrop {
+  background: var(--overlay) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea,
+.search-input,
+.search-input input,
+.search-box,
+.search-control {
+  color: var(--text);
+  background-color: var(--white) !important;
+  border-color: var(--border) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not(.search-input input):not(.purchase-product-search input):not(.dashboard-date input),
+select:not(.catalog-compatibility-picker select),
+textarea {
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--teal) 7%, transparent) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.search-input,
+.search-input input,
+.search-box,
+.search-control {
+  border-radius: 12px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not(.search-input input):not(.purchase-product-search input):not(.dashboard-date input):focus,
+select:not(.catalog-compatibility-picker select):focus,
+textarea:focus {
+  outline: none !important;
+  border-color: var(--teal) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 18%, transparent) !important;
+}
+
+.app .search-input:focus-within,
+.app .purchase-product-search:focus-within,
+.app .dashboard-date > div:focus-within,
+.app .catalog-compatibility-picker:focus-within {
+  border-color: var(--teal) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 18%, transparent) !important;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline-color: var(--teal) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+.page-title h1,
+.admin-page-title h1,
+.catalog-board-header h1,
+.dashboard-title h1,
+.card h3 {
+  color: var(--teal-dark) !important;
+}
+
+label,
+.muted,
+.hint,
+.empty,
+.page-title p,
+td small {
+  color: var(--muted);
+}
+
+a,
+.admin-inline-link,
+.dashboard-ledger-link {
+  color: var(--teal);
+}
+
+.btn:not(.outline):not(.danger),
+button.btn:not(.outline):not(.danger),
+.sales-board .sales-product-row > .btn,
+.sales-board .sales-actions > .btn:last-child {
+  color: var(--white) !important;
+  background: var(--orange) !important;
+  border-color: var(--orange) !important;
+}
+
+.btn:not(.outline):not(.danger):hover,
+button.btn:not(.outline):not(.danger):hover,
+.sales-board .sales-product-row > .btn:hover,
+.sales-board .sales-actions > .btn:last-child:hover {
+  background: var(--orange-dark) !important;
+  border-color: var(--orange-dark) !important;
+}
+
+.btn.outline,
+button.btn.outline {
+  color: var(--teal) !important;
+  background: var(--white) !important;
+  border-color: var(--teal) !important;
+}
+
+.btn.danger,
+button.btn.danger {
+  color: var(--danger) !important;
+  background: var(--white) !important;
+  border-color: var(--danger) !important;
+}
+
+.tabs button.selected,
+.tabs > a.active,
+.board-tabs button.selected,
+.commerce-board > .tabs button.selected {
+  color: var(--white) !important;
+  background: var(--teal) !important;
+  border-color: var(--teal) !important;
+}
+
+th {
+  color: var(--teal-dark) !important;
+  background: var(--cream-bg) !important;
+  border-color: var(--border) !important;
+}
+
+td,
+td strong,
+table,
+.table-wrap {
+  color: var(--text);
+  border-color: var(--border) !important;
+}
+
+tr:nth-child(even) td {
+  background: var(--card) !important;
+}
+
+.badge,
+.status-badge,
+[class*="status-"] {
+  border-color: var(--border);
+}
+
+.badge:not(.inactive):not([class*="pending"]):not([class*="warning"]):not([class*="low-stock"]):not([class*="awaiting"]):not([class*="received"]):not([class*="diagnos"]):not([class*="progress"]):not([class*="draft"]):not([class*="cancel"]):not([class*="danger"]):not([class*="out-of-stock"]):not([class*="unrepair"]):not([class*="reject"]):not([class*="failed"]),
+.status-paid,
+.status-success,
+.status-ready,
+.status-delivered,
+.status-in-stock,
+.status-active {
+  color: var(--success) !important;
+  background: var(--success-bg) !important;
+}
+
+.status-pending,
+.status-warning,
+.status-low-stock,
+.status-awaiting,
+.status-received,
+.status-diagnosing,
+.status-in-progress,
+.status-draft,
+.badge[class*="pending"],
+.badge[class*="warning"],
+.badge[class*="low-stock"],
+.badge[class*="awaiting"],
+.badge[class*="received"],
+.badge[class*="diagnos"],
+.badge[class*="progress"],
+.badge[class*="draft"] {
+  color: var(--warning) !important;
+  background: var(--warning-bg) !important;
+}
+
+.status-cancelled,
+.status-danger,
+.status-out-of-stock,
+.status-unrepairable,
+.status-rejected,
+.status-failed,
+.badge[class*="cancel"],
+.badge[class*="danger"],
+.badge[class*="out-of-stock"],
+.badge[class*="unrepair"],
+.badge[class*="reject"],
+.badge[class*="failed"] {
+  color: var(--danger) !important;
+  background: var(--danger-bg) !important;
+}
+
+.sales-board .sales-heading-logo,
+.page-heading-icon {
+  color: var(--teal) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.notice:not(.error),
+.alert:not(.error):not(.danger) {
+  color: var(--success) !important;
+  background: var(--success-bg) !important;
+  border-color: var(--border) !important;
+}
+
+.notice.error,
+.alert.error,
+.alert.danger {
+  color: var(--danger) !important;
+  background: var(--danger-bg) !important;
+  border-color: var(--danger) !important;
+}
+
+/* The current reports screens show tables and summaries rather than a sales chart. */
+.sales-chart .this-week,
+.chart-this-week {
+  color: var(--teal);
+  fill: var(--teal);
+}
+
+.sales-chart .last-week,
+.chart-last-week {
+  color: var(--orange);
+  fill: var(--orange);
+}
+
+.app .sidebar nav {
+  position: relative;
+  isolation: isolate;
+}
+
+.app .sidebar nav::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: var(--sidebar-pill-top, 0px);
+  left: var(--sidebar-pill-left, 0px);
+  width: var(--sidebar-pill-width, 100%);
+  height: var(--sidebar-pill-height, 0px);
+  opacity: var(--sidebar-pill-opacity, 0);
+  pointer-events: none;
+  border-radius: 8px;
+  background: var(--cream-bg);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--white) 72%, transparent), 0 0 8px color-mix(in srgb, var(--white) 28%, transparent);
+  transition: all 0.3s ease;
+}
+
+.app .sidebar nav a,
+.app .sidebar nav a.active,
+.app .sidebar-administration > summary,
+.app .sidebar-administration.active > summary {
+  position: relative;
+  z-index: 1;
+  color: var(--white) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease;
+}
+
+.app .sidebar nav a svg,
+.app .sidebar-administration > summary svg {
+  color: inherit !important;
+}
+
+.app .sidebar nav a.sidebar-pill-target,
+.app .sidebar-administration > summary.sidebar-pill-target {
+  color: var(--teal-dark) !important;
+  font-weight: 700 !important;
+}
+
+.app .sidebar nav a:not(.sidebar-pill-target):hover,
+.app .sidebar-administration:not(.active) > summary:hover {
+  color: var(--white) !important;
+  background: var(--teal) !important;
+}

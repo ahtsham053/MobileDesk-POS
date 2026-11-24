@@ -1,0 +1,1 @@
+create policy qa_temporary_photo_cleanup on storage.objects for all to authenticated using ((select auth.uid())='171e009f-239d-4bff-a0b9-caeef03a3c32'::uuid and ((bucket_id='seller-documents' and name like 'pending/02f73293-1fad-4d78-99cb-88bb01598ddb/%') or (bucket_id='repair-photos' and name like 'qa/02f73293-1fad-4d78-99cb-88bb01598ddb/%'))) with check(false);

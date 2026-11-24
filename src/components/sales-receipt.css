@@ -1,0 +1,54 @@
+.mobiledesk-sale-receipt{box-sizing:border-box;width:min(420px,100%);margin:0 auto;padding:26px 24px;background:var(--white);color:var(--text);border:1px solid var(--border);box-shadow:0 3px 14px color-mix(in srgb, var(--teal-dark) 6%, transparent);font-family:'Courier New',Courier,monospace;font-size:13px;line-height:1.45;letter-spacing:.15px}
+.mobiledesk-sale-receipt.receipt-paper-a4{width:min(180mm,100%)}
+.mobiledesk-sale-receipt *{box-sizing:border-box}
+.mobiledesk-sale-receipt>header.sale-receipt-shop{width:100%;margin-inline:auto;text-align:center;padding:0 0 12px}
+.mobiledesk-sale-receipt .sale-receipt-shop h1{margin:0 0 5px;font-size:21px;line-height:1.2;letter-spacing:1.4px;font-weight:800}
+.mobiledesk-sale-receipt .sale-receipt-shop p{margin:2px 0;font-size:12px;overflow-wrap:anywhere}
+.mobiledesk-sale-receipt .sale-receipt-shop .sale-receipt-placeholder-line{color:var(--warning);font-style:italic}
+.mobiledesk-sale-receipt .sale-receipt-shop h2{margin:8px 0 0;font-size:14px;letter-spacing:.8px;text-transform:uppercase}
+.mobiledesk-sale-receipt .sale-receipt-rule{border-top:1px dashed var(--border);margin:8px 0}
+.mobiledesk-sale-receipt .sale-receipt-meta{display:grid;grid-template-columns:1fr;gap:5px;padding:2px 0}
+.mobiledesk-sale-receipt .sale-receipt-meta>div,.mobiledesk-sale-receipt .sale-receipt-totals>div,.mobiledesk-sale-receipt .sale-receipt-payments>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.mobiledesk-sale-receipt .sale-receipt-meta strong,.mobiledesk-sale-receipt .sale-receipt-totals strong,.mobiledesk-sale-receipt .sale-receipt-payments strong{text-align:right;overflow-wrap:anywhere}
+.mobiledesk-sale-receipt .sale-receipt-meta span,.mobiledesk-sale-receipt .sale-receipt-totals span,.mobiledesk-sale-receipt .sale-receipt-payments span{flex:1;min-width:0}
+.mobiledesk-sale-receipt .sale-receipt-items{width:100%;border-collapse:collapse;table-layout:fixed;font:inherit}
+.mobiledesk-sale-receipt .sale-receipt-items th{padding:5px 2px 7px;text-align:left;border-bottom:1px dashed var(--border);font-size:12px;font-weight:800}
+.mobiledesk-sale-receipt .sale-receipt-items th:first-child,.mobiledesk-sale-receipt .sale-receipt-items td:first-child{width:34px}
+.mobiledesk-sale-receipt .sale-receipt-items th:nth-child(3),.mobiledesk-sale-receipt .sale-receipt-items td:nth-child(3){width:68px;text-align:right;white-space:nowrap}
+.mobiledesk-sale-receipt .sale-receipt-items th:last-child,.mobiledesk-sale-receipt .sale-receipt-items td:last-child{width:76px;text-align:right;white-space:nowrap}
+.mobiledesk-sale-receipt .sale-receipt-items td{padding:7px 2px;vertical-align:top;border:0;text-align:left;font:inherit}
+.mobiledesk-sale-receipt .sale-receipt-items td strong{display:block;font-weight:600;overflow-wrap:anywhere}
+.mobiledesk-sale-receipt .sale-receipt-items td small{display:block;margin-top:2px;font-size:10px;line-height:1.3;color:var(--text);overflow-wrap:anywhere}
+.mobiledesk-sale-receipt .sale-receipt-totals,.mobiledesk-sale-receipt .sale-receipt-payments{display:grid;gap:5px;padding:3px 0}
+.mobiledesk-sale-receipt .sale-receipt-grand-total{margin:3px -5px 0;padding:8px 5px;background:var(--card);font-weight:800}
+.mobiledesk-sale-receipt .sale-receipt-grand-total strong{font-size:19px;color:var(--teal)}
+.mobiledesk-sale-receipt .sale-receipt-due{font-weight:800;color:var(--warning)}
+.mobiledesk-sale-receipt .sale-receipt-policy{margin:12px 0 0;padding-top:9px;border-top:1px dashed var(--border);font-size:10px;line-height:1.4}
+.mobiledesk-sale-receipt>footer{display:block;width:100%;margin:14px auto 0;padding-top:11px;border-top:1px dashed var(--border);text-align:center;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.mobiledesk-sale-receipt .receipt-signature{margin:12px 0 0;padding-top:8px;border-top:1px dashed var(--border);font-size:11px}
+.unified-print-only{display:none}
+.sales-live-receipt-preview{margin:18px 0 2px;padding:14px;border:1px solid var(--border);border-radius:7px;background:var(--card)}
+.sales-live-receipt-preview>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.sales-live-receipt-preview>header h3{margin:0;font-size:14px}
+.sales-live-receipt-preview>header span{padding:4px 8px;border-radius:12px;background:var(--warning-bg);color:var(--warning);font-size:10px;font-weight:700;white-space:nowrap}
+.sales-live-receipt-preview-body{display:flex;justify-content:center;max-height:55vh;overflow:auto;padding:4px}
+.sales-live-receipt-preview .mobiledesk-sale-receipt{flex:none}
+@media print{
+  .mobiledesk-sale-receipt{width:180mm;max-width:none;margin:0 auto;padding:10mm 12mm;border:0;box-shadow:none;font-size:11pt;line-height:1.45}
+  .mobiledesk-sale-receipt.receipt-paper-80{width:76mm;padding:3mm 2.5mm;font-size:9pt}
+  .mobiledesk-sale-receipt .sale-receipt-shop h1{font-size:16pt}
+  .mobiledesk-sale-receipt.receipt-paper-80 .sale-receipt-shop h1{font-size:13pt}
+  .mobiledesk-sale-receipt .sale-receipt-shop .sale-receipt-placeholder-line{display:none}
+  .mobiledesk-sale-receipt .sale-receipt-shop h2{font-size:10pt}
+  .mobiledesk-sale-receipt .sale-receipt-items{font-size:9pt}
+  .mobiledesk-sale-receipt.receipt-paper-80 .sale-receipt-items{font-size:8pt}
+  .mobiledesk-sale-receipt .sale-receipt-items td{padding:4px 1px}
+  .mobiledesk-sale-receipt .sale-receipt-items td small{font-size:7pt}
+  .mobiledesk-sale-receipt .sale-receipt-grand-total strong{font-size:13pt}
+  .sales-live-receipt-preview{display:none!important}
+  .unified-print-receipt{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;margin:0 auto!important;box-shadow:none!important;visibility:visible!important;z-index:10000}
+  .unified-print-receipt.receipt-paper-80{width:76mm!important;padding:3mm 2.5mm!important}
+  .unified-print-receipt.receipt-paper-a4{width:180mm!important;padding:10mm 12mm!important}
+  .unified-print-receipt,.unified-print-receipt *{visibility:visible!important}
+  .unified-print-only{display:block!important}
+}

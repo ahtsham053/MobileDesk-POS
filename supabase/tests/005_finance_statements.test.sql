@@ -1,0 +1,38 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+set search_path=public,extensions;
+create temporary table qa_values(key text primary key,data jsonb);
+create function pg_temp.qid(k text) returns uuid language sql stable as $$select (data->>'id')::uuid from qa_values where key=k$$;
+insert into auth.users(instance_id,id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,confirmation_token,email_change,recovery_token,email_change_token_new) values
+('00000000-0000-0000-0000-000000000000','00000000-0000-0000-0000-000000000001','authenticated','authenticated','qa_owner@staff.mobiledesk.local',extensions.crypt('LocalOwner-Only-2026!',extensions.gen_salt('bf')),now(),'{"provider":"email","providers":["email"]}','{}',now(),now(),'','','',''),
+('00000000-0000-0000-0000-000000000000','00000000-0000-0000-0000-000000000002','authenticated','authenticated','qa_cashier@staff.mobiledesk.local',extensions.crypt('LocalCashier-Only-2026!',extensions.gen_salt('bf')),now(),'{"provider":"email","providers":["email"]}','{}',now(),now(),'','','','') on conflict(id) do nothing;
+insert into auth.identities(id,user_id,identity_data,provider,provider_id,created_at,updated_at) select id,id,jsonb_build_object('sub',id,'email',email),'email',id::text,now(),now() from auth.users where id in ('00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000002') on conflict(provider_id,provider) do nothing;
+insert into public.staff(id,username,full_name,role_id) values('00000000-0000-0000-0000-000000000001','qa_owner','Shop Owner','Owner'),('00000000-0000-0000-0000-000000000002','qa_cashier','Ali Raza','Cashier') on conflict(id) do nothing;
+select set_config('request.jwt.claims','{"sub":"00000000-0000-0000-0000-000000000001","role":"authenticated"}',true);
+select no_plan();
+insert into qa_values values('party',public.save_party(gen_random_uuid(),'{"name":"QA Phase5 Statement Party","roles":["customer","supplier"]}'));
+insert into qa_values values('opening',public.post_opening_balance(gen_random_uuid(),pg_temp.qid('party'),'receivable','50',(select go_live_date-1 from public.settings),'QA opening balance'));
+insert into qa_values values('payment',public.post_party_payment(gen_random_uuid(),pg_temp.qid('party'),'receivable','120',(select id from public.payment_methods where name='Bank Transfer'),null,'QA-P5-REF','QA statement payment','advance'));
+insert into qa_values values('refund',public.post_refund(gen_random_uuid(),pg_temp.qid('payment'),'20',(select id from public.payment_methods where name='Bank Transfer'),'QA statement refund'));
+insert into qa_values values('statement',public.get_party_statement(pg_temp.qid('party'),'receivable',(now() at time zone 'Asia/Karachi')::date,null,0));
+select is(((select data->>'opening_balance' from qa_values where key='statement')::numeric),50::numeric,'Statement includes opening balance before selected date');
+select is(((select data->>'closing_balance' from qa_values where key='statement')::numeric),(-50)::numeric,'Statement closing balance matches immutable ledger debit/credit effects');
+select is(((select data->>'entry_count' from qa_values where key='statement')::integer),2,'Statement returns payment and refund entries');
+select is(((select data->'entries'->0->'detail'->>'type' from qa_values where key='statement')),'payment','Payment entry contains receipt detail');
+select is(((select data->'entries'->0->'detail'->'receipt'->>'amount' from qa_values where key='statement')),'120.00','Payment receipt reports funded amount');
+select is(((select data->'entries'->1->'detail'->>'type' from qa_values where key='statement')),'refund','Refund entry contains receipt detail');
+select is(((select data->'entries'->1->'detail'->'receipt'->>'original_payment_number' from qa_values where key='statement')),(select data->>'number' from qa_values where key='payment'),'Refund receipt links to original payment');
+select is(((select data->'entries'->1->>'running_balance' from qa_values where key='statement')::numeric),(-50)::numeric,'Running balance follows entry order and account side');
+insert into qa_values values('next_page',public.get_party_statement(pg_temp.qid('party'),'receivable',(now() at time zone 'Asia/Karachi')::date,null,1));
+select is(jsonb_array_length((select data->'entries' from qa_values where key='next_page')),1,'Statement pagination returns the next row');
+select ok((select (data->>'can_correct')::boolean from qa_values where key='statement'),'Owner statement includes correction controls');
+select throws_ok($q$select public.get_party_statement(pg_temp.qid('party'),'invalid',null,null,0)$q$,'P0001','INVALID_QUERY','Invalid account side is rejected');
+select ok(has_function_privilege('authenticated','public.get_party_statement(uuid,text,date,date,integer)','execute') and not has_function_privilege('anon','public.get_party_statement(uuid,text,date,date,integer)','execute'),'Statement RPC is authenticated-only');
+select set_config('request.jwt.claims','{"sub":"00000000-0000-0000-0000-000000000002","role":"authenticated"}',true);
+insert into qa_values values('cashier_statement',public.get_party_statement(pg_temp.qid('party'),'receivable',(now() at time zone 'Asia/Karachi')::date,null,0));
+select ok(not (select (data->>'can_correct')::boolean from qa_values where key='cashier_statement'),'Cashier can read statement but cannot correct it');
+select throws_ok($q$select public.get_party_statement(pg_temp.qid('party'),'payable',null,null,0)$q$,'P0001','PERMISSION_DENIED','Cashier cannot read supplier payable statements');
+select * from finish();
+select set_config('request.jwt.claims','{"sub":"00000000-0000-0000-0000-000000000001","role":"authenticated"}',true);
+select jsonb_build_object('opening_balance',(select data->>'opening_balance' from qa_values where key='statement'),'closing_balance',(select data->>'closing_balance' from qa_values where key='statement'),'entry_count',(select data->>'entry_count' from qa_values where key='statement'),'payment_receipt_amount',(select data->'entries'->0->'detail'->'receipt'->>'amount' from qa_values where key='statement'),'refund_original_payment',(select data->'entries'->1->'detail'->'receipt'->>'original_payment_number' from qa_values where key='statement'),'owner_can_correct',(select data->>'can_correct' from qa_values where key='statement'),'cashier_can_correct',(select data->>'can_correct' from qa_values where key='cashier_statement'),'cashier_receivable_entries',jsonb_array_length((select data->'entries' from qa_values where key='cashier_statement')),'owner_supplier_statement_balance',(public.get_party_statement(pg_temp.qid('party'),'payable',null,null,0)->>'closing_balance')) as phase5_check_snapshot;
+rollback;

@@ -1,0 +1,7 @@
+.commerce-board .purchase-phone-unit-list{display:grid;gap:8px;margin:8px 0}
+.commerce-board .purchase-phone-unit{min-width:0;padding:9px 10px;border:1px solid var(--border);border-radius:7px;background:var(--white)}
+.commerce-board .purchase-phone-unit h4{margin:0 0 5px;font-size:11px;color:var(--teal-dark)}
+.commerce-board .purchase-phone-unit-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.commerce-board .purchase-phone-unit-fields>div{min-width:0}
+.commerce-board .purchase-phone-unit-fields label{margin-top:4px}
+@media(max-width:600px){.commerce-board .purchase-phone-unit-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
